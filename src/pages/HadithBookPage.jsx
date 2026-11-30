@@ -98,7 +98,7 @@ function SectionTile({ collectionId, section, index, status }) {
           <p className="text-ink line-clamp-2 leading-snug font-bold">{sectionTitle(section)}</p>
           <p className="text-ink-faint mt-0.5 text-[13px]">
             {total} ta hadis
-            {complete ? ' · tarjima tayyor' : translated === 0 ? ' · tarjimasiz' : null}
+            {translated === 0 ? ' · tarjimasiz' : null}
           </p>
           <ReadStatusLine status={status} className="mt-0.5" />
           {!complete && translated > 0 ? (
