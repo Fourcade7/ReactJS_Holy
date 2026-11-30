@@ -1,7 +1,8 @@
 import { Fragment } from 'react'
 
 /**
- * «At-Tanvir fi isqot at-tadbir», «Tahajjud va uni osonlashtiruvchi sabablar» va «Ogʻir sinov va yangi tugʻilish» matni uchun bezak
+ * «At-Tanvir fi isqot at-tadbir», «Tahajjud va uni osonlashtiruvchi sabablar», «Ogʻir sinov va yangi tugʻilish»
+ * va «Mukoshafat-ul qulub» matni uchun bezak
  * (Book.jsx dagi LinkedText chaqiradi):
  *   - «oyat» (Sura, 14) yoki „oyat“ (Sura, 3–4) — oyat tarjimasidagi tafsir paneli uslubida alohida kartochka;
  *   - Alloh, Rasululloh, Paygʻambar, Muhammad (sollallohu alayhi vasallam bilan birga) — qalin.

@@ -10,9 +10,10 @@ import { Card, cn } from './Ui.jsx'
 export const BOOK_GRID = 'grid grid-cols-1 gap-3 sm:grid-cols-2 min-[75rem]:grid-cols-3'
 
 /* Oyat kartochkalari va ismlar bezagi (TanwirText) qo'llanadigan kitoblar */
-const RICH_TEXT_BOOKS = new Set(['tanwir', 'tahajjud', 'kandari'])
-/* Ulardan «Muhammad» ismi faqat salavot bilan kelganda ajratiladiganlari (xotira kitobida bu ism boshqa odamlarniki ham) */
-const STRICT_NAME_BOOKS = new Set(['kandari'])
+const RICH_TEXT_BOOKS = new Set(['tanwir', 'tahajjud', 'kandari', 'mukoshafa'])
+/* Ulardan «Muhammad» ismi faqat salavot bilan kelganda ajratiladiganlari (xotira kitobida bu ism boshqa
+   odamlarniki ham; Mukoshafat-ul qulubda — Gʻazzoliyning o'z ismi va roviylar) */
+const STRICT_NAME_BOOKS = new Set(['kandari', 'mukoshafa'])
 
 /* Ilovadagi Qurʼon matni (public/data/surah) quran.com kodlashida: sukun — U+0652, sokin harf
    belgisi («dumaloq nol») — U+06DF. KFGQPC Hafs shrifti esa sukunni U+06E1, dumaloq nolni U+0652
