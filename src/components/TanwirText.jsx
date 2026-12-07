@@ -1,8 +1,8 @@
 import { Fragment } from 'react'
 
 /**
- * «At-Tanvir fi isqot at-tadbir», «Tahajjud va uni osonlashtiruvchi sabablar», «Ogʻir sinov va yangi tugʻilish»
- * va «Mukoshafat-ul qulub» matni uchun bezak
+ * «At-Tanvir fi isqot at-tadbir», «Tahajjud va uni osonlashtiruvchi sabablar», «Ogʻir sinov va yangi tugʻilish»,
+ * «Mukoshafat-ul qulub» va «Talbisu Iblis» matni uchun bezak
  * (Book.jsx dagi LinkedText chaqiradi):
  *   - «oyat» (Sura, 14) yoki „oyat“ (Sura, 3–4) — oyat tarjimasidagi tafsir paneli uslubida alohida kartochka;
  *   - Alloh, Rasululloh, Paygʻambar, Muhammad (sollallohu alayhi vasallam bilan birga) — qalin.
@@ -16,9 +16,10 @@ const NAMES =
   /(?<!\p{L})(?:Rasululloh\p{L}*|Paygʻambar(?!lar)\p{L}*|(?<!(?:ibn|Abu) )Muhammad(?! ibn)\p{L}*|Alloh\p{L}*(?: taolo\p{L}*)?)(?: sollallohu alayhi va ?sallam\p{L}*| alayhissalotu vassalom)?/gu
 
 /* `strict` rejimi: «Muhammad» faqat salavot bilan kelganda ajratiladi — xotira kitobida bu ism
-   ko'pincha boshqa odamlarniki (Muhammad Hanif, Mulla Muhammad Umar...) */
+   ko'pincha boshqa odamlarniki (Muhammad Hanif, Mulla Muhammad Umar...). Salavot qavsda ham bo'lishi
+   mumkin: «Muhammad (sollallohu alayhi vasallam)» (Talbisu Iblis) */
 const NAMES_STRICT =
-  /(?<!\p{L})(?:Rasululloh\p{L}*|Paygʻambar(?!lar)\p{L}*|Muhammad\p{L}*(?= sollallohu| alayhissalotu)|Alloh\p{L}*(?: taolo\p{L}*)?)(?: sollallohu alayhi va ?sallam\p{L}*| alayhissalotu vassalom)?/gu
+  /(?<!\p{L})(?:Rasululloh\p{L}*|Paygʻambar(?!lar)\p{L}*|Muhammad\p{L}*(?= \(?sollallohu| alayhissalotu)|Alloh\p{L}*(?: taolo\p{L}*)?)(?: sollallohu alayhi va ?sallam\p{L}*| alayhissalotu vassalom)?/gu
 
 function Names({ text, strict, children }) {
   const parts = []

@@ -10,10 +10,27 @@ import { Card, cn } from './Ui.jsx'
 export const BOOK_GRID = 'grid grid-cols-1 gap-3 sm:grid-cols-2 min-[75rem]:grid-cols-3'
 
 /* Oyat kartochkalari va ismlar bezagi (TanwirText) qo'llanadigan kitoblar */
-const RICH_TEXT_BOOKS = new Set(['tanwir', 'tahajjud', 'kandari', 'mukoshafa'])
+const RICH_TEXT_BOOKS = new Set(['tanwir', 'tahajjud', 'kandari', 'mukoshafa', 'talbis'])
 /* Ulardan «Muhammad» ismi faqat salavot bilan kelganda ajratiladiganlari (xotira kitobida bu ism boshqa
-   odamlarniki ham; Mukoshafat-ul qulubda — Gʻazzoliyning o'z ismi va roviylar) */
-const STRICT_NAME_BOOKS = new Set(['kandari', 'mukoshafa'])
+   odamlarniki ham; Mukoshafat-ul qulubda — Gʻazzoliyning o'z ismi va roviylar; Talbisu Iblisda — roviylar
+   va shia imomlari) */
+const STRICT_NAME_BOOKS = new Set(['kandari', 'mukoshafa', 'talbis'])
+
+/* Izoh belgisi: matndagi ¹²³ — kichik ustki raqam. Unicode'ning ⁴–⁹ belgilari shriftda bo'lmasligi
+   mumkin, shuning uchun oddiy raqam <sup> ichida chiziladi */
+const SUP_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+function withNoteMarks(text, key) {
+  if (!/[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(text)) return text
+  return text.split(/([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/).map((piece, index) =>
+    index % 2 === 1 ? (
+      <sup key={`${key}:${index}`} className="text-accent ml-px text-[0.62em] font-semibold">
+        {[...piece].map((char) => SUP_DIGITS.indexOf(char)).join('')}
+      </sup>
+    ) : (
+      piece
+    ),
+  )
+}
 
 /* Ilovadagi Qurʼon matni (public/data/surah) quran.com kodlashida: sukun — U+0652, sokin harf
    belgisi («dumaloq nol») — U+06DF. KFGQPC Hafs shrifti esa sukunni U+06E1, dumaloq nolni U+0652
@@ -45,7 +62,7 @@ function ItemLinks({ text, book }) {
   const parts = []
   let last = 0
   for (const match of text.matchAll(pattern)) {
-    parts.push(text.slice(last, match.index))
+    parts.push(withNoteMarks(text.slice(last, match.index), last))
     match[0].split(/(\d+)/).forEach((piece, index) => {
       const number = Number(piece)
       parts.push(
@@ -64,7 +81,7 @@ function ItemLinks({ text, book }) {
     })
     last = match.index + match[0].length
   }
-  parts.push(text.slice(last))
+  parts.push(withNoteMarks(text.slice(last), last))
   return parts
 }
 
@@ -140,6 +157,21 @@ function Block({ block, book, Heading }) {
         </List>
       )
     }
+    case 'notes':
+      /* Bob oxiridagi izohlar (rivoyat manbalari): raqami matndagi ustki belgiga mos */
+      return (
+        <aside className="border-line mt-8 border-t pt-5">
+          <p className="text-accent mb-2 text-[11px] font-bold tracking-[0.12em] uppercase">Izohlar</p>
+          <ol className="txt-uz-sub text-ink-faint space-y-0.5 text-left!">
+            {block.items.map(({ n, text }) => (
+              <li key={n} className="grid grid-cols-[2.25rem_1fr] gap-1">
+                <span className="text-ink-soft font-semibold tabular-nums">{n}</span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ol>
+        </aside>
+      )
     case 'terms':
       return (
         <Card className="overflow-hidden">
@@ -168,7 +200,8 @@ function Block({ block, book, Heading }) {
  * Kitob matni (Muqaddima, Atamalar lug'ati, bob): bloklar ketma-ketligi.
  * { type: "section" | "h" | "p" | "quote" | "arabic", text } — section: «Qisqacha mazmun», «Sharh» kabi asosiy qism;
  * arabic — oyat yoki duoning arabcha matni;
- * { type: "list", ordered?, start?, items } — band matn yoki { text, items }; { type: "terms", items: [{ term, text }] }.
+ * { type: "list", ordered?, start?, items } — band matn yoki { text, items }; { type: "terms", items: [{ term, text }] };
+ * { type: "notes", items: [{ n, text }] } — bob oxiridagi izohlar (matnda ¹² kabi ustki raqam bilan belgilanadi).
  * Matndagi "\n" — paragraf ichidagi yangi qator (PDF'dagi kabi), quote'da — sheʼr misrasi (bo'sh qator — baytlar orasi).
  */
 export function BookBlocks({ blocks, book }) {
