@@ -2,11 +2,29 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import BackLink from '../components/BackLink.jsx'
 import { BookBlocks, LinkedText } from '../components/Book.jsx'
+import BookPageTiles from '../components/BookPageTiles.jsx'
+import { ReadStatusBadge } from '../components/HadithReadToggle.jsx'
 import { ReadMarkButton } from '../components/PageReadMark.jsx'
 import { ReaderPager } from '../components/Quran.jsx'
-import { Alert, Card, Diamond, Loader } from '../components/Ui.jsx'
-import { bookItemKey, toggleBookItemRead, useBookMarks } from '../lib/bookMarks.js'
-import { bookPath, itemLabel, itemPath, textPagePath, useBook } from '../lib/books.js'
+import { Alert, Button, Card, Diamond, Loader } from '../components/Ui.jsx'
+import { useListView, ViewToggle } from '../components/ViewToggle.jsx'
+import {
+  bookItemKey,
+  bookPageKey,
+  pagesReadStatus,
+  readBookLastPage,
+  toggleBookItemRead,
+  useBookMarks,
+} from '../lib/bookMarks.js'
+import {
+  bookPagePath,
+  bookPath,
+  isPaged,
+  itemLabel,
+  itemPath,
+  textPagePath,
+  useBook,
+} from '../lib/books.js'
 
 /** Hikmat: qisqa matn va sharhi — bitta kartochkada */
 function SayingCard({ book, item }) {
@@ -54,6 +72,65 @@ function Chapter({ book, item }) {
   )
 }
 
+/**
+ * Betlarga bo'lingan bob (Qurʼondagi sura → betlar kabi): bob haqida va uning betlari.
+ * O'quvchi betni o'zi tanlab kiradi; oxirgi ochilgan bet «Shu yerdasiz» deb ajralib turadi.
+ */
+function BobPages({ book, item, marks }) {
+  const [view, changeView] = useListView()
+  const status = pagesReadStatus(marks, book.id, item.pages)
+  const last = readBookLastPage(book.id)
+  const currentPage = last?.item === item.number ? last.page : null
+  /* Davom etish: shu bobda to'xtagan bet, bo'lmasa birinchi o'qilmagan bet */
+  const resume =
+    item.pages.find((page) => page.number === currentPage) ??
+    item.pages.find((page) => !marks[bookPageKey(book.id, page.number)]) ??
+    item.pages[0]
+  const from = item.pages[0].number
+  const to = item.pages.at(-1).number
+
+  return (
+    <>
+      <Card className="animate-rise mb-6 p-5 sm:p-6">
+        <div className="flex items-center gap-5">
+          <Diamond>{item.number}</Diamond>
+          <div className="min-w-0">
+            <p className="text-ink-faint text-[13px] font-semibold">
+              {itemLabel(book, item.number)} · {book.nameUz}
+            </p>
+            <h1 className="font-display text-ink mt-1 text-2xl leading-tight tracking-tight sm:text-3xl">
+              {item.title}
+            </h1>
+          </div>
+        </div>
+
+        <div className="border-line mt-5 flex flex-wrap items-center justify-between gap-3 border-t pt-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <p className="text-ink-faint text-[13px]">
+              Oʻqish uchun betni tanlang ·{' '}
+              <span className="text-ink font-semibold tabular-nums">
+                {from === to ? `${from}-bet` : `${from}–${to}-betlar`} ({item.pages.length} bet)
+              </span>
+            </p>
+            <ReadStatusBadge status={status} itemName="bet" />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <ViewToggle view={view} onChange={changeView} />
+            <Link to={bookPagePath(book.id, item.number, resume.number)}>
+              <Button size="sm">
+                {currentPage || status.read ? `Davom etish · ${resume.number}-bet` : 'Oʻqishni boshlash'}
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </Card>
+
+      <BookPageTiles view={view} book={book} item={item} marks={marks} currentPage={currentPage} />
+    </>
+  )
+}
+
 /** /library/:id/:number — bitta hikmat yoki bob, oldingi / keyingi (← → tugmalari ham) */
 export default function LibraryItemPage() {
   const { id, number } = useParams()
@@ -95,6 +172,16 @@ export default function LibraryItemPage() {
     index < items.length - 1
       ? { label: `Keyingi ${book.itemName}`, to: itemPath(id, items[index + 1].number) }
       : null
+
+  if (isPaged(item)) {
+    return (
+      <>
+        <BackLink to={bookPath(id)} label={book.nameUz} />
+        <BobPages book={book} item={item} marks={marks} />
+        <ReaderPager keyboard label={`${index + 1} / ${items.length}`} prev={prev} next={next} />
+      </>
+    )
+  }
 
   return (
     <>

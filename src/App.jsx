@@ -9,6 +9,7 @@ import JuzReadPage from './pages/JuzReadPage.jsx'
 import LibraryBookPage from './pages/LibraryBookPage.jsx'
 import LibraryItemPage from './pages/LibraryItemPage.jsx'
 import LibraryPage from './pages/LibraryPage.jsx'
+import LibraryPageReadPage from './pages/LibraryPageReadPage.jsx'
 import LibraryTextPage from './pages/LibraryTextPage.jsx'
 import PageListPage from './pages/PageListPage.jsx'
 import PageReadPage from './pages/PageReadPage.jsx'
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/library/:id" element={<LibraryBookPage />} />
         <Route path="/library/:id/p/:slug" element={<LibraryTextPage />} />
         <Route path="/library/:id/:number" element={<LibraryItemPage />} />
+        <Route path="/library/:id/:number/:page" element={<LibraryPageReadPage />} />
         <Route path="/words" element={<WordsPage />} />
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

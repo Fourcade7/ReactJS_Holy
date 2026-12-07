@@ -55,7 +55,7 @@ export default function LibraryPage() {
                   </span>
                   {status.read ? (
                     <span className="block truncate text-[11px] font-semibold text-emerald-500 tabular-nums">
-                      {readStatusLabel(status, book.itemName)}
+                      {readStatusLabel(status, status.unit)}
                     </span>
                   ) : null}
                 </span>
@@ -101,7 +101,7 @@ export default function LibraryPage() {
                     </Badge>
                     {status.read ? (
                       <Badge className="bg-emerald-500/10! text-emerald-500! tabular-nums">
-                        {readStatusLabel(status, book.itemName)}
+                        {readStatusLabel(status, status.unit)}
                       </Badge>
                     ) : null}
                   </div>

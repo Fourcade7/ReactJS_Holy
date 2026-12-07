@@ -157,6 +157,16 @@ function Block({ block, book, Heading }) {
         </List>
       )
     }
+    case 'pagebreak':
+      /* Asl kitobda yangi bet shu yerdan boshlanadi (Soʻzboshi kabi matn sahifalarida) */
+      return (
+        <div className="relative flex items-center justify-center py-1" aria-label={`${block.number}-bet`}>
+          <span className="bg-line absolute inset-x-0 h-px" />
+          <span className="bg-bg text-ink-faint relative px-3 text-[12px] font-semibold tabular-nums">
+            {block.number}-bet
+          </span>
+        </div>
+      )
     case 'notes':
       /* Bob oxiridagi izohlar (rivoyat manbalari): raqami matndagi ustki belgiga mos */
       return (
@@ -201,7 +211,8 @@ function Block({ block, book, Heading }) {
  * { type: "section" | "h" | "p" | "quote" | "arabic", text } — section: «Qisqacha mazmun», «Sharh» kabi asosiy qism;
  * arabic — oyat yoki duoning arabcha matni;
  * { type: "list", ordered?, start?, items } — band matn yoki { text, items }; { type: "terms", items: [{ term, text }] };
- * { type: "notes", items: [{ n, text }] } — bob oxiridagi izohlar (matnda ¹² kabi ustki raqam bilan belgilanadi).
+ * { type: "notes", items: [{ n, text }] } — bet yoki bob ostidagi izohlar (matnda ¹² kabi ustki raqam bilan belgilanadi);
+ * { type: "pagebreak", number } — asl kitobdagi yangi bet boshi.
  * Matndagi "\n" — paragraf ichidagi yangi qator (PDF'dagi kabi), quote'da — sheʼr misrasi (bo'sh qator — baytlar orasi).
  */
 export function BookBlocks({ blocks, book }) {

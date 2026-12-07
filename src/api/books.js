@@ -1,9 +1,11 @@
 /**
  * Kitoblar (hadis to'plamlaridan tashqari) public/data/books ichidagi statik JSON fayllardan o'qiladi:
- *   books.json  — ro'yxat: nomlar, muallif, tavsif, itemName («hikmat», «bob»), totalItems
+ *   books.json  — ro'yxat: nomlar, muallif, tavsif, itemName («hikmat», «bob»), totalItems,
+ *                 totalPages? (boblari betlarga bo'lingan kitobda — o'qilgan betlar shu songa nisbatan sanaladi)
  *   <id>.json   — matn: { pages: [{ slug, title, summaryUz, blocks }], items: [...] }
  *     qisqa bo'lak (hikmat): { number, text, commentary? }
  *     bob: { number, title, subtitleUz?, summaryUz, blocks } — bloklar turi components/Book.jsx dagi BookBlocks'da
+ *     betlarga bo'lingan bob: { number, title, summaryUz, pages: [{ number, blocks }] } — asl kitob betlari
  * Matn PDF'dan bir marta ajratib olingan — keyingi tuzatishlar shu JSON fayllarning o'zida qilinadi.
  */
 
